@@ -13,7 +13,7 @@
       "DownstreamPathTemplate": "/authorize"
     },
     {
-      "UpstreamPathTemplate": "/user{everything}",
+      "UpstreamPathTemplate": "/user/{id}",
       "UpstreamHttpMethod": [ "Get", "Post", "Delete" ],
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
@@ -22,11 +22,14 @@
           "Port": 8080
         }
       ],
-      "DownstreamPathTemplate": "/user"
+      "DownstreamPathTemplate": "/user/{id}",
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer"
+      }
     },
     {
       "UpstreamPathTemplate": "/users",
-      "UpstreamHttpMethod": [ "Get"],
+      "UpstreamHttpMethod": [ "Get" ],
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
@@ -34,7 +37,10 @@
           "Port": 8080
         }
       ],
-      "DownstreamPathTemplate": "/users"
+      "DownstreamPathTemplate": "/users",
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer"
+      }
     }
   ],
   "GlobalConfiguration": {

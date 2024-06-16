@@ -1,3 +1,4 @@
+using Identity.Configuration.Extensions;
 using Ocelot.DependencyInjection;
 using Ocelot.Middleware;
 
@@ -12,7 +13,7 @@ namespace APiGatewayOcelot
                 .AddJsonFile("ocelot.json", optional: false, reloadOnChange: true)
                 .AddEnvironmentVariables();
             builder.Services.AddOcelot(builder.Configuration);
-
+            builder.Services.AddJWTAuthentification();
             var app = builder.Build();
             await app.UseOcelot();
             await app.RunAsync();
